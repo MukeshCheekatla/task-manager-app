@@ -90,13 +90,13 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
 
   Widget _buildSummaryCards(TaskState state) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: Row(
         children: [
           _buildSummaryCard('Pending', state.pendingCount, Colors.orange),
-          const SizedBox(width: 12),
+          const SizedBox(width: 8),
           _buildSummaryCard('In Progress', state.inProgressCount, Colors.blue),
-          const SizedBox(width: 12),
+          const SizedBox(width: 8),
           _buildSummaryCard('Completed', state.completedCount, Colors.green),
         ],
       ),
@@ -106,20 +106,20 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
   Widget _buildSummaryCard(String title, int count, Color color) {
     return Expanded(
       child: Container(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
         decoration: BoxDecoration(
           color: const Color(0xFF161B22),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(10),
           border: Border.all(color: color.withValues(alpha: 0.3)),
         ),
         child: Column(
           children: [
             Text(count.toString(),
                 style: TextStyle(
-                    fontSize: 28, fontWeight: FontWeight.bold, color: color)),
-            const SizedBox(height: 4),
+                    fontSize: 22, fontWeight: FontWeight.bold, color: color)),
+            const SizedBox(height: 2),
             Text(title,
-                style: const TextStyle(fontSize: 12, color: Colors.white70),
+                style: const TextStyle(fontSize: 11, color: Colors.white70),
                 textAlign: TextAlign.center),
           ],
         ),
@@ -129,32 +129,39 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
 
   Widget _buildSearchBar() {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: TextField(
-        controller: _searchController,
-        style: const TextStyle(color: Colors.white),
-        decoration: InputDecoration(
-          hintText: 'Search tasks...',
-          hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.5)),
-          prefixIcon: const Icon(Icons.search, color: Colors.white54),
-          suffixIcon: _searchController.text.isNotEmpty
-              ? IconButton(
-                  icon: const Icon(Icons.clear, color: Colors.white54),
-                  onPressed: () {
-                    _searchController.clear();
-                    ref.read(taskProvider.notifier).setSearchQuery('');
-                  },
-                )
-              : null,
-          filled: true,
-          fillColor: const Color(0xFF161B22),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide.none,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      child: SizedBox(
+        height: 44,
+        child: TextField(
+          controller: _searchController,
+          style: const TextStyle(color: Colors.white, fontSize: 14),
+          decoration: InputDecoration(
+            hintText: 'Search tasks...',
+            hintStyle: TextStyle(
+                color: Colors.white.withValues(alpha: 0.5), fontSize: 14),
+            prefixIcon:
+                const Icon(Icons.search, color: Colors.white54, size: 20),
+            contentPadding: const EdgeInsets.symmetric(vertical: 0),
+            suffixIcon: _searchController.text.isNotEmpty
+                ? IconButton(
+                    icon: const Icon(Icons.clear,
+                        color: Colors.white54, size: 18),
+                    onPressed: () {
+                      _searchController.clear();
+                      ref.read(taskProvider.notifier).setSearchQuery('');
+                    },
+                  )
+                : null,
+            filled: true,
+            fillColor: const Color(0xFF161B22),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10),
+              borderSide: BorderSide.none,
+            ),
           ),
+          onChanged: (value) =>
+              ref.read(taskProvider.notifier).setSearchQuery(value),
         ),
-        onChanged: (value) =>
-            ref.read(taskProvider.notifier).setSearchQuery(value),
       ),
     );
   }
@@ -162,7 +169,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
   Widget _buildFilterChips(TaskState state) {
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: Row(
         children: [
           _buildFilterChip('All', state.statusFilter == null,
@@ -637,7 +644,7 @@ class _CreateTaskSheetState extends ConsumerState<CreateTaskSheet> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: MediaQuery.of(context).size.height * 0.85,
+      height: MediaQuery.of(context).size.height * 0.75,
       decoration: const BoxDecoration(
         color: Color(0xFF161B22),
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
@@ -653,7 +660,7 @@ class _CreateTaskSheetState extends ConsumerState<CreateTaskSheet> {
                   borderRadius: BorderRadius.circular(2))),
           Expanded(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
               child: Form(
                 key: _formKey,
                 child: Column(
@@ -662,76 +669,62 @@ class _CreateTaskSheetState extends ConsumerState<CreateTaskSheet> {
                     const Text('Create New Task',
                         style: TextStyle(
                             color: Colors.white,
-                            fontSize: 22,
+                            fontSize: 20,
                             fontWeight: FontWeight.bold)),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 12),
                     // Title field
                     _buildTextField(
                         _titleController, 'Title *', 'Enter task title',
                         validator: (v) =>
                             v?.isEmpty ?? true ? 'Title is required' : null),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 10),
                     // Description field
                     _buildTextField(_descriptionController, 'Description *',
                         'Enter task description',
-                        maxLines: 3,
+                        maxLines: 2,
                         validator: (v) => v?.isEmpty ?? true
                             ? 'Description is required'
                             : null),
-                    const SizedBox(height: 16),
-                    // Due date picker
-                    _buildDatePicker(),
-                    const SizedBox(height: 16),
-                    // Assigned to field
-                    _buildTextField(_assignedToController, 'Assigned To',
-                        'Enter assignee name'),
-                    const SizedBox(height: 16),
-                    // Override category
-                    _buildDropdown(
-                        'Category (auto-detected if empty)',
-                        _overrideCategory,
-                        [
-                          'scheduling',
-                          'finance',
-                          'technical',
-                          'safety',
-                          'general'
-                        ],
-                        (v) => setState(() => _overrideCategory = v)),
-                    const SizedBox(height: 16),
-                    // Override priority
-                    _buildDropdown(
-                        'Priority (auto-detected if empty)',
-                        _overridePriority,
-                        ['high', 'medium', 'low'],
-                        (v) => setState(() => _overridePriority = v)),
-                    const SizedBox(height: 24),
-                    // Note about auto-classification
-                    Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF238636).withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(
-                            color:
-                                const Color(0xFF238636).withValues(alpha: 0.3)),
-                      ),
-                      child: const Row(
-                        children: [
-                          Icon(Icons.auto_awesome,
-                              color: Color(0xFF238636), size: 20),
-                          SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              'Category and priority will be auto-detected from your text if not manually selected.',
-                              style: TextStyle(
-                                  color: Colors.white70, fontSize: 12),
-                            ),
-                          ),
-                        ],
-                      ),
+                    const SizedBox(height: 10),
+                    // Due date and Assigned in a row
+                    Row(
+                      children: [
+                        Expanded(child: _buildCompactDatePicker()),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: _buildTextField(
+                              _assignedToController, 'Assigned To', 'Assignee'),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 10),
+                    // Category and Priority in a row
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _buildCompactDropdown(
+                              'Category',
+                              _overrideCategory,
+                              [
+                                'scheduling',
+                                'finance',
+                                'technical',
+                                'safety',
+                                'general'
+                              ],
+                              (v) => setState(() => _overrideCategory = v)),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: _buildCompactDropdown(
+                              'Priority',
+                              _overridePriority,
+                              ['high', 'medium', 'low'],
+                              (v) => setState(() => _overridePriority = v)),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
                     // Submit button
                     SizedBox(
                       width: double.infinity,
@@ -794,6 +787,98 @@ class _CreateTaskSheetState extends ConsumerState<CreateTaskSheet> {
             errorBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(10),
                 borderSide: const BorderSide(color: Colors.red)),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildCompactDatePicker() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('Due Date',
+            style: TextStyle(
+                color: Colors.white70,
+                fontSize: 12,
+                fontWeight: FontWeight.w500)),
+        const SizedBox(height: 4),
+        InkWell(
+          onTap: () async {
+            final date = await showDatePicker(
+              context: context,
+              initialDate: _dueDate ?? DateTime.now(),
+              firstDate: DateTime.now(),
+              lastDate: DateTime.now().add(const Duration(days: 365)),
+            );
+            if (date != null) setState(() => _dueDate = date);
+          },
+          child: Container(
+            height: 44,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            decoration: BoxDecoration(
+              color: const Color(0xFF0D1117),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Row(
+              children: [
+                const Icon(Icons.calendar_today,
+                    color: Colors.white54, size: 16),
+                const SizedBox(width: 8),
+                Text(
+                  _dueDate != null
+                      ? DateFormat('MMM d').format(_dueDate!)
+                      : 'Select',
+                  style: TextStyle(
+                      color: _dueDate != null ? Colors.white : Colors.white38,
+                      fontSize: 13),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildCompactDropdown(String label, String? value,
+      List<String> options, ValueChanged<String?> onChanged) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label,
+            style: const TextStyle(
+                color: Colors.white70,
+                fontSize: 12,
+                fontWeight: FontWeight.w500)),
+        const SizedBox(height: 4),
+        Container(
+          height: 44,
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          decoration: BoxDecoration(
+            color: const Color(0xFF0D1117),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: DropdownButtonHideUnderline(
+            child: DropdownButton<String>(
+              value: value,
+              hint: const Text('Auto',
+                  style: TextStyle(color: Colors.white38, fontSize: 13)),
+              isExpanded: true,
+              dropdownColor: const Color(0xFF161B22),
+              style: const TextStyle(color: Colors.white, fontSize: 13),
+              items: [
+                const DropdownMenuItem(
+                    value: null,
+                    child:
+                        Text('Auto', style: TextStyle(color: Colors.white54))),
+                ...options.map((o) => DropdownMenuItem(
+                    value: o,
+                    child: Text(o.toUpperCase(),
+                        style: const TextStyle(fontSize: 12)))),
+              ],
+              onChanged: onChanged,
+            ),
           ),
         ),
       ],

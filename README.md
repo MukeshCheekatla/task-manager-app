@@ -189,15 +189,12 @@ task_history (
 ## 📱 Screenshots
 
 ### Dashboard View
+![Dashboard](screenshots/ss1.png)
 *Task list with summary cards showing pending, in progress, and completed counts*
 
 ### Create Task Form
-*Form with auto-classification preview and override options*
-
-### Task Details
-*Task details view with suggested actions and status update buttons*
-
-> Note: Add actual screenshots before submission
+![Create Task Form](screenshots/ss2.png)
+*Compact form with auto-classification - category and priority dropdowns side by side*
 
 ---
 
@@ -289,7 +286,7 @@ npm test
 - [x] Error handling
 - [x] Dark mode UI
 - [ ] Deploy to Render (pending)
-- [ ] Screenshots (pending)
+- [x] Screenshots
 
 ---
 
