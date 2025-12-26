@@ -46,7 +46,8 @@ router.post('/', asyncHandler(async (req: Request, res: Response) => {
     const { data, error } = await supabase.from('tasks').insert(taskData).select().single();
 
     if (error) {
-        return res.status(500).json({ error: 'Failed to create task', details: error.message });
+        res.status(500).json({ error: 'Failed to create task', details: error.message });
+        return;
     }
 
     // Log to history
@@ -92,7 +93,8 @@ router.get('/', asyncHandler(async (req: Request, res: Response) => {
     const { data, error, count } = await dbQuery;
 
     if (error) {
-        return res.status(500).json({ error: 'Failed to fetch tasks', details: error.message });
+        res.status(500).json({ error: 'Failed to fetch tasks', details: error.message });
+        return;
     }
 
     res.json({
@@ -119,7 +121,8 @@ router.get('/:id', asyncHandler(async (req: Request, res: Response) => {
         .single();
 
     if (taskError || !task) {
-        return res.status(404).json({ error: 'Task not found' });
+        res.status(404).json({ error: 'Task not found' });
+        return;
     }
 
     const { data: history } = await supabase
@@ -146,7 +149,8 @@ router.patch('/:id', asyncHandler(async (req: Request, res: Response) => {
         .single();
 
     if (fetchError || !existingTask) {
-        return res.status(404).json({ error: 'Task not found' });
+        res.status(404).json({ error: 'Task not found' });
+        return;
     }
 
     const now = new Date().toISOString();
@@ -160,7 +164,8 @@ router.patch('/:id', asyncHandler(async (req: Request, res: Response) => {
         .single();
 
     if (updateError) {
-        return res.status(500).json({ error: 'Failed to update task', details: updateError.message });
+        res.status(500).json({ error: 'Failed to update task', details: updateError.message });
+        return;
     }
 
     // Determine action type for history
@@ -190,7 +195,8 @@ router.delete('/:id', asyncHandler(async (req: Request, res: Response) => {
     const { error } = await supabase.from('tasks').delete().eq('id', id);
 
     if (error) {
-        return res.status(500).json({ error: 'Failed to delete task', details: error.message });
+        res.status(500).json({ error: 'Failed to delete task', details: error.message });
+        return;
     }
 
     res.json({ message: 'Task deleted successfully' });
