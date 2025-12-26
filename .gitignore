@@ -6,6 +6,7 @@ node_modules/
 # Build outputs
 dist/
 build/
+*.js.map
 
 # Environment files
 .env
@@ -16,16 +17,30 @@ build/
 .idea/
 .vscode/
 *.iml
+*.sublime-*
 
 # OS
 .DS_Store
 Thumbs.db
 
-# Flutter
-*.lock
-.flutter-plugins
-.flutter-plugins-dependencies
+# Flutter - Generated/Platform files
+flutter_app/.dart_tool/
+flutter_app/.packages
+flutter_app/build/
+flutter_app/android/
+flutter_app/ios/
+flutter_app/linux/
+flutter_app/macos/
+flutter_app/windows/
+flutter_app/web/
+flutter_app/.metadata
+flutter_app/*.lock
+flutter_app/.flutter-plugins
+flutter_app/.flutter-plugins-dependencies
 
 # Logs
 *.log
 npm-debug.log*
+
+# Test coverage
+coverage/
